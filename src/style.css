@@ -250,10 +250,6 @@ code {
     border-color 180ms ease;
 }
 
-.kit-button span {
-  color: var(--accent);
-}
-
 .kit-button:hover {
   border-color: var(--fg);
   background: rgba(255, 255, 255, 0.06);
@@ -394,10 +390,6 @@ code {
     border-color 220ms ease;
 }
 
-.button span {
-  color: var(--accent);
-}
-
 .button:hover {
   transform: translateY(-2px);
 }
@@ -430,10 +422,6 @@ code {
   font-size: 9px;
   letter-spacing: 0.08em;
   transition: color 180ms ease;
-}
-
-.text-link span {
-  color: var(--accent);
 }
 
 .text-link:hover {
@@ -1058,10 +1046,6 @@ code {
   font-size: 9px;
   letter-spacing: 0.04em;
   transition: color 180ms ease;
-}
-
-.feature-links a span {
-  color: var(--accent);
 }
 
 .feature-links a:hover {
