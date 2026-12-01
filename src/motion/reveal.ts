@@ -7,7 +7,7 @@ export function initReveal(reducedMotion: boolean): void {
   }
 
   const targets = $$<HTMLElement>(
-    '.section-heading, .toolbox-visual, .feature-copy, .feature-demo, .modules-head, .modules-body, .start > *',
+    '.section-heading, .studio-workbench, .feature-copy, .feature-demo, .waapi-head, .lab-card, .modules-head, .modules-body, .start > *',
   );
 
   const observer = new IntersectionObserver(
@@ -28,7 +28,7 @@ export function initReveal(reducedMotion: boolean): void {
       });
     },
     {
-      threshold: 0.12,
+      threshold: 0.1,
       rootMargin: '0px 0px -6% 0px',
     },
   );

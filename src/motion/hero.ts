@@ -1,4 +1,12 @@
-import { animate, createTimeline, stagger } from 'animejs';
+import {
+  animate,
+  createAnimatable,
+  createTimeline,
+  scrambleText,
+  splitText,
+  spring,
+  stagger,
+} from 'animejs';
 import { $ } from '../lib/dom';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -33,10 +41,15 @@ function buildWave(): SVGLineElement[] {
 
 export function initHero(reducedMotion: boolean): void {
   const waveLines = buildWave();
+  const statusEl = $<HTMLElement>('#hero-status');
+  const frame = $<HTMLElement>('#engine-frame');
 
   if (reducedMotion) {
     return;
   }
+
+  const heroTitle = $<HTMLElement>('#hero-title');
+  const split = splitText(heroTitle, { chars: { class: 'hero-char' } });
 
   const intro = createTimeline({
     defaults: {
@@ -51,12 +64,12 @@ export function initHero(reducedMotion: boolean): void {
       y: [10, 0],
     })
     .add(
-      '.hero-title span',
+      split.chars,
       {
         opacity: [0, 1],
-        y: [26, 0],
-        duration: 1100,
-        delay: stagger(90),
+        y: [28, 0],
+        duration: 850,
+        delay: stagger(22),
       },
       70,
     )
@@ -66,7 +79,7 @@ export function initHero(reducedMotion: boolean): void {
         opacity: [0, 1],
         y: [16, 0],
       },
-      '-=700',
+      '-=650',
     )
     .add(
       '.hero-actions',
@@ -74,7 +87,7 @@ export function initHero(reducedMotion: boolean): void {
         opacity: [0, 1],
         y: [14, 0],
       },
-      '-=740',
+      '-=700',
     )
     .add(
       '.hero-stats',
@@ -82,17 +95,26 @@ export function initHero(reducedMotion: boolean): void {
         opacity: [0, 1],
         y: [12, 0],
       },
-      '-=740',
+      '-=700',
     )
     .add(
       '.engine-frame',
       {
         opacity: [0, 1],
         scale: [0.92, 1],
-        duration: 1500,
+        duration: 1400,
       },
       100,
     );
+
+  animate(statusEl, {
+    innerHTML: scrambleText({
+      chars: 'shades',
+      cursor: '█',
+    }),
+    duration: 1200,
+    ease: 'linear',
+  });
 
   animate('.engine-ticks--outer', {
     rotate: 360,
@@ -153,5 +175,50 @@ export function initHero(reducedMotion: boolean): void {
     loop: true,
     alternate: true,
     ease: 'inOut(2)',
+  });
+
+  const tilt = createAnimatable(frame, {
+    rotateX: { duration: 480, ease: 'out(3)' },
+    rotateY: { duration: 480, ease: 'out(3)' },
+  });
+
+  frame.addEventListener('pointermove', (event) => {
+    const rect = frame.getBoundingClientRect();
+    const nx = (event.clientX - rect.left) / rect.width - 0.5;
+    const ny = (event.clientY - rect.top) / rect.height - 0.5;
+    tilt.rotateY(nx * 14);
+    tilt.rotateX(-ny * 14);
+  });
+
+  frame.addEventListener('pointerleave', () => {
+    tilt.rotateY(0);
+    tilt.rotateX(0);
+  });
+
+  frame.addEventListener('click', () => {
+    animate('#engine-pulse-ring', {
+      scale: [1, 1.85],
+      opacity: [0.85, 0],
+      duration: 950,
+      ease: 'out(3)',
+      composition: 'blend',
+    });
+
+    animate('.engine-core', {
+      scale: [1, 1.09, 1],
+      duration: 620,
+      ease: spring({ bounce: 0.45, duration: 580 }),
+      composition: 'blend',
+    });
+
+    animate(statusEl, {
+      innerHTML: scrambleText({
+        text: 'COMPOSITION: BLEND · PULSE FIRED',
+        chars: 'braille',
+        cursor: '█',
+      }),
+      duration: 750,
+      ease: 'linear',
+    });
   });
 }
