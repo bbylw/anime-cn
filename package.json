@@ -1,0 +1,29 @@
+{
+  "name": "anime-cn",
+  "version": "5.0.0",
+  "private": true,
+  "description": "Anime.js 5 中文体验站，由 Vite+ 与 pnpm 驱动",
+  "type": "module",
+  "scripts": {
+    "dev": "vp dev",
+    "build": "vp build",
+    "preview": "vp preview",
+    "check": "vp check",
+    "lint": "vp lint",
+    "format": "vp fmt --write",
+    "test": "vp test"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.0",
+    "@fontsource-variable/jetbrains-mono": "5.3.0",
+    "animejs": "5.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2",
+    "vite-plus": "1.8.0",
+    "vitest": "5.1.1"
+  },
+  "packageManager": "pnpm@12.25.1"
+}

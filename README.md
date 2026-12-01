@@ -99,10 +99,7 @@ Anime.js 通过导入 ES 模块来使用：
   <td>
 
 ```javascript
-import {
-  animate,
-  stagger,
-} from 'animejs';
+import { animate, stagger } from 'animejs';
 
 animate('.square', {
   x: 320,
@@ -111,7 +108,7 @@ animate('.square', {
   delay: stagger(65, { from: 'center' }),
   ease: 'inOutQuint',
   loop: true,
-  alternate: true
+  alternate: true,
 });
 ```
 
@@ -136,19 +133,33 @@ animate('.square', {
 首先运行 `npm i` 安装所有必要的依赖包。
 然后使用 `npm run <script>` 执行以下脚本：
 
-| 脚本 | 动作 |
-| --- | --- |
-| `dev` | 监听 `src/**/*.js` 的变更，将 ESM 与 CJS 模块打包到 `dist/modules/` 并在相邻目录生成类型声明 |
-| `build` | 将 ESM 与 CJS 模块打包到 `dist/modules/`，将 ESM 与 UMD 包打包到 `dist/bundles/`，并在 `dist/modules/` 生成类型声明 |
-| `test` | 先构建，再运行类型检查、Node 与浏览器测试套件 |
-| `test:browser` | 启动本地服务器并运行所有浏览器相关测试 |
-| `test:headless` | 在无头 Chrome 中运行浏览器测试套件并报告通过 / 失败 |
-| `test:node` | 启动 Node 相关测试 |
-| `typecheck` | 检查源码、测试与示例的类型 |
-| `open:examples` | 启动本地服务器浏览所有示例；示例基于 `dist/modules/` 运行，请同时运行 `dev` |
-| `open:examples:editor` | 启动本地服务器，在 Anime.js 编辑器中浏览示例 |
-| `open:playground` | 启动本地服务器浏览测试 playground 页面，请同时运行 `dev` |
-| `open:playground:editor` | 在 Anime.js 编辑器中启动测试 playground 页面 |
+| 脚本                     | 动作                                                                                                                |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| `dev`                    | 监听 `src/**/*.js` 的变更，将 ESM 与 CJS 模块打包到 `dist/modules/` 并在相邻目录生成类型声明                        |
+| `build`                  | 将 ESM 与 CJS 模块打包到 `dist/modules/`，将 ESM 与 UMD 包打包到 `dist/bundles/`，并在 `dist/modules/` 生成类型声明 |
+| `test`                   | 先构建，再运行类型检查、Node 与浏览器测试套件                                                                       |
+| `test:browser`           | 启动本地服务器并运行所有浏览器相关测试                                                                              |
+| `test:headless`          | 在无头 Chrome 中运行浏览器测试套件并报告通过 / 失败                                                                 |
+| `test:node`              | 启动 Node 相关测试                                                                                                  |
+| `typecheck`              | 检查源码、测试与示例的类型                                                                                          |
+| `open:examples`          | 启动本地服务器浏览所有示例；示例基于 `dist/modules/` 运行，请同时运行 `dev`                                         |
+| `open:examples:editor`   | 启动本地服务器，在 Anime.js 编辑器中浏览示例                                                                        |
+| `open:playground`        | 启动本地服务器浏览测试 playground 页面，请同时运行 `dev`                                                            |
+| `open:playground:editor` | 在 Anime.js 编辑器中启动测试 playground 页面                                                                        |
+
+## 本站开发
+
+本站是 Anime.js 5 中文体验站，使用 Vite+ 1.8、pnpm 12、TypeScript 7、Tailwind CSS 4 与 Anime.js 5 构建。
+
+```bash
+pnpm install
+pnpm dev
+pnpm check
+pnpm test
+pnpm build
+```
+
+构建产物输出到 `dist/`。推送到 `main` 后，GitHub Actions 会自动构建并部署到 GitHub Pages。
 
 © [Julian Garnier](http://juliangarnier.com) | <a target="_blank" href="https://github.com/juliangarnier/anime/blob/master/LICENSE.md">MIT 许可协议</a>
 
