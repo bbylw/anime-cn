@@ -1,24 +1,40 @@
-import { animate, createDraggable, createTimeline, stagger } from 'animejs';
+import { animate, createTimeline, stagger } from 'animejs';
 import { $ } from '../lib/dom';
 
-export function initHero(reducedMotion: boolean): void {
-  const chip = $<HTMLButtonElement>('#hero-chip');
-  const coord = $<HTMLElement>('#hero-coord');
+const SVG_NS = 'http://www.w3.org/2000/svg';
 
-  const enableChipDrag = (): void => {
-    createDraggable(chip, {
-      container: '#hero-stage',
-      containerPadding: 14,
-      releaseStiffness: 180,
-      releaseDamping: 20,
-      onUpdate: (self) => {
-        coord.textContent = `x ${self.x.toFixed(2)} · y ${self.y.toFixed(2)}`;
-      },
-    });
-  };
+function buildWave(): SVGLineElement[] {
+  const group = $<SVGGElement>('#engine-wave');
+  group.replaceChildren();
+
+  const count = 38;
+  const lines: SVGLineElement[] = [];
+
+  for (let index = 0; index < count; index += 1) {
+    const progress = index / (count - 1);
+    const halfWidth = 130 * Math.sin(Math.PI * progress) ** 0.68;
+    const y = 330 + progress * 140;
+    const line = document.createElementNS(SVG_NS, 'line');
+
+    line.setAttribute('x1', String(400 - halfWidth));
+    line.setAttribute('x2', String(400 + halfWidth));
+    line.setAttribute('y1', String(y));
+    line.setAttribute('y2', String(y));
+    line.setAttribute('stroke', index % 5 === 0 ? '#ff5e5b' : 'rgba(255, 94, 91, 0.58)');
+    line.setAttribute('stroke-width', index % 5 === 0 ? '1.8' : '1.2');
+    line.style.opacity = String(0.35 + Math.sin(progress * Math.PI) * 0.55);
+
+    group.appendChild(line);
+    lines.push(line);
+  }
+
+  return lines;
+}
+
+export function initHero(reducedMotion: boolean): void {
+  const waveLines = buildWave();
 
   if (reducedMotion) {
-    enableChipDrag();
     return;
   }
 
@@ -32,88 +48,110 @@ export function initHero(reducedMotion: boolean): void {
   intro
     .add('.hero-eyebrow', {
       opacity: [0, 1],
-      y: [12, 0],
+      y: [10, 0],
     })
     .add(
-      '.hero-title .line > span',
+      '.hero-title span',
       {
         opacity: [0, 1],
-        y: ['112%', '0%'],
+        y: [26, 0],
         duration: 1100,
         delay: stagger(90),
       },
-      80,
+      70,
     )
     .add(
-      '.hero-sub-copy',
+      '.hero-lede',
       {
         opacity: [0, 1],
-        y: [18, 0],
+        y: [16, 0],
       },
-      '-=720',
+      '-=700',
     )
     .add(
       '.hero-actions',
       {
         opacity: [0, 1],
-        y: [16, 0],
-      },
-      '-=760',
-    )
-    .add(
-      '.hero-meta',
-      {
-        opacity: [0, 1],
         y: [14, 0],
       },
-      '-=760',
+      '-=740',
     )
     .add(
-      '.hero-stage',
+      '.hero-stats',
       {
         opacity: [0, 1],
-        scale: [0.94, 1],
-        rotate: [2, 0],
-        duration: 1200,
+        y: [12, 0],
       },
-      120,
+      '-=740',
+    )
+    .add(
+      '.engine-frame',
+      {
+        opacity: [0, 1],
+        scale: [0.92, 1],
+        duration: 1500,
+      },
+      100,
     );
 
-  animate('.stage-rings', {
+  animate('.engine-ticks--outer', {
     rotate: 360,
-    duration: 38000,
+    duration: 90000,
     loop: true,
     ease: 'linear',
   });
 
-  animate('.stage-arcs', {
+  animate('.engine-ticks--inner', {
     rotate: -360,
-    duration: 26000,
+    duration: 60000,
     loop: true,
     ease: 'linear',
   });
 
-  animate('.stage-satellites', {
+  animate('.engine-arcs', {
+    rotate: -360,
+    duration: 36000,
+    loop: true,
+    ease: 'linear',
+  });
+
+  animate('.engine-orbits', {
     rotate: 360,
-    duration: 19000,
+    duration: 50000,
     loop: true,
     ease: 'linear',
   });
 
-  animate('.stage-glow', {
-    scale: [1, 1.16, 1],
-    opacity: [0.72, 1, 0.72],
-    duration: 5200,
+  animate('.engine-satellites', {
+    rotate: 360,
+    duration: 22000,
+    loop: true,
+    ease: 'linear',
+  });
+
+  animate('.engine-core-ring', {
+    scale: [1, 1.035, 1],
+    opacity: [0.4, 0.8, 0.4],
+    duration: 3600,
     loop: true,
     ease: 'inOut(2)',
   });
 
-  animate('.stage-code', {
-    y: [0, -5, 0],
-    duration: 3400,
+  animate('.engine-dot', {
+    scale: [1, 1.6, 1],
+    opacity: [0.7, 1, 0.7],
+    duration: 1600,
     loop: true,
     ease: 'inOut(2)',
   });
 
-  enableChipDrag();
+  animate(waveLines, {
+    scaleX: [0.2, 1, 0.2],
+    opacity: [0.15, 0.9, 0.15],
+    duration: 1800,
+    delay: stagger(28, { from: 'center' }),
+    loop: true,
+    alternate: true,
+    ease: 'inOut(2)',
+  });
 }

@@ -1,10 +1,22 @@
-import { animate, splitText, stagger } from 'animejs';
+import { animate, scrambleText, splitText, stagger } from 'animejs';
 import type { TextSplitter } from 'animejs';
 import { $ } from '../lib/dom';
 
 export function initText(reducedMotion: boolean): void {
-  const copy = $<HTMLElement>('#split-copy');
+  const copy = $<HTMLElement>('#split-title');
+  const scramble = $<HTMLElement>('#scramble-label');
   let split: TextSplitter | undefined;
+
+  const runScramble = (): void => {
+    animate(scramble, {
+      innerHTML: scrambleText({
+        chars: '░▒▓█',
+        cursor: '█',
+      }),
+      duration: 1400,
+      ease: 'linear',
+    });
+  };
 
   const build = (): void => {
     split?.revert();
@@ -16,20 +28,20 @@ export function initText(reducedMotion: boolean): void {
     }
 
     animate(chars, {
-      y: [26, 0],
+      y: [40, 0],
       opacity: [0, 1],
-      rotateX: [-80, 0],
-      duration: 820,
-      delay: stagger(20, { from: 'first' }),
+      rotateX: [-90, 0],
+      duration: 900,
+      delay: stagger(24, { from: 'first' }),
       ease: 'out(4)',
     });
 
     chars.forEach((char) => {
       char.addEventListener('pointerenter', () => {
         animate(char, {
-          y: -6,
+          y: -8,
           scale: 1.18,
-          color: '#d9ff6b',
+          color: '#ff5c8a',
           duration: 260,
           ease: 'out(2)',
         });
@@ -39,12 +51,14 @@ export function initText(reducedMotion: boolean): void {
         animate(char, {
           y: 0,
           scale: 1,
-          color: '#f0f0f4',
+          color: '#f2f1ec',
           duration: 420,
           ease: 'out(3)',
         });
       });
     });
+
+    runScramble();
   };
 
   document.fonts.ready.then(build);

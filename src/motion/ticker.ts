@@ -6,9 +6,9 @@ export function initTicker(reducedMotion: boolean): void {
     return;
   }
 
-  animate($<HTMLElement>('.ticker-track'), {
+  animate($<HTMLElement>('.footer-marquee-track'), {
     x: ['0%', '-50%'],
-    duration: 26000,
+    duration: 24000,
     loop: true,
     ease: 'linear',
   });

@@ -3,585 +3,746 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#06060a" />
+    <meta name="theme-color" content="#0a0a0a" />
     <meta
       name="description"
-      content="Anime.js 5 中文体验站：由 Vite+、pnpm、TypeScript 与 Tailwind CSS 4 驱动，展示 Timeline、SVG、splitText、onScroll、Draggable 与 Canvas2D 动效。"
+      content="Anime.js 5 中文体验站：以官方动画语言重构，展示 Timeline、Text、Scroll、Layout、SVG、Canvas 与可视编辑器的完整能力。"
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <title>Anime.js 5 — 让每一帧都有生命力</title>
+    <title>Anime.js 5 — 为 Web 而生的动画引擎</title>
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
     <div class="noise" aria-hidden="true"></div>
+    <div class="page-progress" aria-hidden="true"><span id="page-progress-bar"></span></div>
 
     <header class="site-header">
-      <div class="header-inner">
-        <a class="brand" href="#top" aria-label="Anime.js 5 首页">
-          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-            <defs>
-              <linearGradient id="brandGradient" x1="3" y1="3" x2="29" y2="29">
-                <stop stop-color="#ff5e5b" />
-                <stop offset=".52" stop-color="#a78bfa" />
-                <stop offset="1" stop-color="#22d3ee" />
-              </linearGradient>
-            </defs>
-            <rect x="1" y="1" width="30" height="30" rx="9" fill="url(#brandGradient)" />
-            <path d="M16 7.5 25 25h-5.2L16 16.9 12.2 25H7l9-17.5Z" fill="#08080d" />
-          </svg>
-          <span class="brand-name">anime<span>.js</span></span>
-          <span class="version-pill">v5.0</span>
-        </a>
+      <a class="brand" href="#hero" aria-label="Anime.js 5 首页">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <defs>
+            <linearGradient id="brandGradient" x1="3" y1="3" x2="29" y2="29">
+              <stop stop-color="#ff5e5b" />
+              <stop offset=".5" stop-color="#b388ff" />
+              <stop offset="1" stop-color="#5eead4" />
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="30" height="30" rx="8" fill="url(#brandGradient)" />
+          <path d="M16 7.5 25 25h-5.2L16 16.9 12.2 25H7l9-17.5Z" fill="#0a0a0a" />
+        </svg>
+        <span class="brand-word">anime<span>.js</span></span>
+        <span class="brand-version">5.0</span>
+      </a>
 
-        <nav class="main-nav" aria-label="主导航">
-          <a href="#capabilities">能力</a>
-          <a href="#scroll-story">滚动</a>
-          <a href="#lab">实验室</a>
-          <a href="#stack">技术栈</a>
-          <a href="https://animejs.com/documentation" target="_blank" rel="noreferrer">文档 ↗</a>
-        </nav>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#toolbox">TOOLBOX</a>
+        <a href="#timeline">TIMELINE</a>
+        <a href="#text">TEXT</a>
+        <a href="#scroll">SCROLL</a>
+        <a href="#layout">LAYOUT</a>
+        <a href="#svg">SVG</a>
+        <a href="#canvas">CANVAS</a>
+      </nav>
 
-        <div class="header-actions">
-          <a
-            class="icon-link"
-            href="https://github.com/juliangarnier/anime"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Anime.js GitHub"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M12 .8a11.2 11.2 0 0 0-3.5 21.8c.6.1.8-.2.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6A11.2 11.2 0 0 0 12 .8Z"
-                fill="currentColor"
-              />
-            </svg>
-          </a>
-          <a class="button button-small button-light" href="#start">开始使用</a>
-          <button class="menu-toggle" type="button" aria-label="打开菜单" aria-expanded="false">
-            <span></span><span></span>
-          </button>
-        </div>
-      </div>
-      <div class="mobile-nav" aria-hidden="true">
-        <a href="#capabilities">能力</a>
-        <a href="#scroll-story">滚动</a>
-        <a href="#lab">实验室</a>
-        <a href="#stack">技术栈</a>
-        <a href="https://animejs.com/documentation" target="_blank" rel="noreferrer">文档 ↗</a>
+      <div class="header-actions">
+        <a
+          class="header-link"
+          href="https://animejs.com/documentation"
+          target="_blank"
+          rel="noreferrer"
+          >DOCS ↗</a
+        >
+        <a class="kit-button" href="#start">START <span>↗</span></a>
+        <button class="menu-toggle" type="button" aria-label="打开菜单" aria-expanded="false">
+          <span></span><span></span>
+        </button>
       </div>
     </header>
 
-    <main id="top">
-      <section class="hero">
+    <div class="mobile-nav" aria-hidden="true">
+      <a href="#toolbox">TOOLBOX</a>
+      <a href="#timeline">TIMELINE</a>
+      <a href="#text">TEXT</a>
+      <a href="#scroll">SCROLL</a>
+      <a href="#layout">LAYOUT</a>
+      <a href="#svg">SVG</a>
+      <a href="#canvas">CANVAS</a>
+      <a href="#modules">MODULES</a>
+      <a href="https://animejs.com/documentation" target="_blank" rel="noreferrer">DOCS ↗</a>
+    </div>
+
+    <nav class="chapter-rail" aria-label="章节导航">
+      <a href="#hero" data-section-link="hero"><span>00</span><i></i></a>
+      <a href="#toolbox" data-section-link="toolbox"><span>01</span><i></i></a>
+      <a href="#timeline" data-section-link="timeline"><span>02</span><i></i></a>
+      <a href="#text" data-section-link="text"><span>03</span><i></i></a>
+      <a href="#scroll" data-section-link="scroll"><span>04</span><i></i></a>
+      <a href="#layout" data-section-link="layout"><span>05</span><i></i></a>
+      <a href="#svg" data-section-link="svg"><span>06</span><i></i></a>
+      <a href="#canvas" data-section-link="canvas"><span>07</span><i></i></a>
+      <a href="#modules" data-section-link="modules"><span>08</span><i></i></a>
+      <a href="#start" data-section-link="start"><span>09</span><i></i></a>
+    </nav>
+
+    <main>
+      <section id="hero" class="hero" data-section="hero">
         <div class="hero-copy">
-          <div class="eyebrow hero-eyebrow">
-            <span class="pulse-dot"></span>
-            ANIME.JS 5.0 · VITE+ POWERED
-          </div>
+          <p class="eyebrow hero-eyebrow">
+            <span class="pulse-dot"></span> ANIME.JS 5.0 · THE ANIMATION ENGINE
+          </p>
           <h1 class="hero-title">
-            <span class="line"><span>让每一帧</span></span>
-            <span class="line"><span class="gradient-text">都有生命力。</span></span>
+            <span>为 Web</span>
+            <span>而生的</span>
+            <span class="hero-title-accent">动画引擎。</span>
           </h1>
-          <p class="hero-sub hero-sub-copy">
-            一个为 Web 而生的动画引擎。CSS、SVG、HTML、WebGL、WebGPU 与 Canvas2D，
-            用同一套 API 编排。现在，由 <strong>Vite+</strong> 与 <strong>pnpm</strong> 驱动。
+          <p class="hero-lede">
+            快速、多用途、轻量。用一套 API 编排 CSS、SVG、HTML、WebGL、WebGPU 与 Canvas2D，
+            从一行 <code>animate()</code> 到完整的滚动叙事。
           </p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#capabilities">探索动效 <span>↓</span></a>
+            <div class="install-chip">
+              <code>npm i animejs</code>
+              <button class="copy-button" type="button" data-copy="npm i animejs">COPY</button>
+            </div>
             <a
-              class="button button-ghost"
+              class="text-link"
               href="https://animejs.com/documentation"
               target="_blank"
               rel="noreferrer"
-              >阅读文档 <span>↗</span></a
+              >查看文档 <span>↗</span></a
             >
           </div>
-          <div class="hero-meta">
-            <div><strong>5.0.0</strong><span>当前版本</span></div>
-            <div><strong>6</strong><span>渲染目标</span></div>
-            <div><strong>60</strong><span>目标帧率</span></div>
-            <div><strong>0</strong><span>运行时依赖</span></div>
+          <div class="hero-stats">
+            <div><strong>5.0.0</strong><span>CORE</span></div>
+            <div><strong>6</strong><span>RENDER TARGETS</span></div>
+            <div><strong>0</strong><span>RUNTIME DEPS</span></div>
+            <div><strong>60</strong><span>FPS</span></div>
           </div>
         </div>
 
-        <div class="hero-stage" id="hero-stage" aria-label="Anime.js 实时动效演示">
-          <div class="stage-grid"></div>
-          <div class="stage-glow"></div>
-          <svg class="stage-svg" viewBox="0 0 600 600" aria-hidden="true">
-            <defs>
-              <linearGradient id="stageGradient" x1="0" y1="0" x2="1" y2="1">
-                <stop stop-color="#ff5e5b" />
-                <stop offset=".5" stop-color="#a78bfa" />
-                <stop offset="1" stop-color="#22d3ee" />
-              </linearGradient>
-            </defs>
-            <g class="stage-rings">
-              <circle cx="300" cy="300" r="128" />
-              <circle cx="300" cy="300" r="196" />
-              <circle cx="300" cy="300" r="258" />
-            </g>
-            <g class="stage-arcs">
-              <path d="M300 42a258 258 0 0 1 223 129" />
-              <path d="M300 558a258 258 0 0 1-223-129" />
-              <path d="M172 300a128 128 0 0 1 128-128" />
-            </g>
-            <g class="stage-satellites">
-              <circle cx="428" cy="300" r="5" />
-              <circle cx="300" cy="104" r="4" />
-              <circle cx="196" cy="468" r="3.5" />
-            </g>
-          </svg>
+        <div class="hero-visual" id="hero-visual" aria-label="Anime.js 引擎轨道动画">
+          <div class="engine-frame">
+            <svg class="engine" viewBox="0 0 800 800" aria-hidden="true">
+              <defs>
+                <linearGradient id="engineArc" x1="0" y1="0" x2="1" y2="1">
+                  <stop stop-color="#ff5e5b" />
+                  <stop offset=".5" stop-color="#b388ff" />
+                  <stop offset="1" stop-color="#5eead4" />
+                </linearGradient>
+                <radialGradient id="engineCore" cx=".35" cy=".28" r=".75">
+                  <stop stop-color="#ffffff" stop-opacity=".2" />
+                  <stop offset=".45" stop-color="#151515" />
+                  <stop offset="1" stop-color="#070707" />
+                </radialGradient>
+                <filter id="engineGlow">
+                  <feGaussianBlur stdDeviation="4" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
 
-          <div class="stage-core">
-            <div class="stage-core-shine"></div>
-            <div class="stage-core-label">A<span>5</span></div>
-          </div>
+              <circle class="engine-halo" cx="400" cy="400" r="372" />
+              <circle class="engine-ticks engine-ticks--outer" cx="400" cy="400" r="346" />
+              <circle class="engine-ticks engine-ticks--inner" cx="400" cy="400" r="300" />
 
-          <div class="stage-code">
-            <span class="code-led"></span>
-            <span><b>animate</b>('.core', { rotate: 360 })</span>
+              <g class="engine-arcs">
+                <circle class="engine-arc engine-arc--a" cx="400" cy="400" r="318" />
+                <circle class="engine-arc engine-arc--b" cx="400" cy="400" r="318" />
+                <circle class="engine-arc engine-arc--c" cx="400" cy="400" r="318" />
+              </g>
+
+              <g class="engine-orbits">
+                <ellipse cx="400" cy="400" rx="270" ry="110" transform="rotate(-24 400 400)" />
+                <ellipse cx="400" cy="400" rx="270" ry="110" transform="rotate(52 400 400)" />
+                <ellipse cx="400" cy="400" rx="230" ry="230" />
+              </g>
+
+              <g class="engine-satellites">
+                <circle cx="400" cy="92" r="4" />
+                <circle cx="660" cy="400" r="3" />
+                <circle cx="196" cy="588" r="3.5" />
+              </g>
+
+              <circle class="engine-core" cx="400" cy="400" r="178" fill="url(#engineCore)" />
+              <g class="engine-wave" id="engine-wave"></g>
+              <circle class="engine-core-ring" cx="400" cy="400" r="178" />
+              <circle class="engine-core-ring engine-core-ring--inner" cx="400" cy="400" r="142" />
+              <circle class="engine-dot" cx="400" cy="400" r="7" />
+
+              <g class="engine-labels">
+                <text x="400" y="26" text-anchor="middle">ANIME.JS / ENGINE</text>
+                <text x="400" y="786" text-anchor="middle">
+                  TIMELINE · SVG · TEXT · SCROLL · CANVAS
+                </text>
+              </g>
+            </svg>
+            <div class="engine-readout">
+              <span id="engine-fps">60 FPS</span>
+              <span>V5.0.0</span>
+            </div>
           </div>
-          <div class="stage-metric"><strong>60</strong><span>FPS</span></div>
-          <div class="stage-coord" id="hero-coord">x 0.00 · y 0.00</div>
-          <button class="stage-chip" id="hero-chip" type="button">DRAG ME</button>
+        </div>
+
+        <div class="hero-footer">
+          <span>SCROLL TO EXPLORE <i>↓</i></span>
+          <span>VITE+ · PNPM · TYPESCRIPT</span>
         </div>
       </section>
 
-      <div class="ticker" aria-hidden="true">
-        <div class="ticker-track">
-          <span>animate()</span><i></i><span>createTimeline()</span><i></i><span>stagger()</span
-          ><i></i><span>createScope()</span><i></i><span>onScroll()</span><i></i
-          ><span>splitText()</span><i></i><span>createDraggable()</span><i></i
-          ><span>createAnimatable()</span><i></i><span>svg.createDrawable()</span><i></i
-          ><span>waapi.animate()</span><i></i><span>spring()</span><i></i
-          ><span>utils.mapRange()</span><i></i> <span>animate()</span><i></i
-          ><span>createTimeline()</span><i></i><span>stagger()</span><i></i
-          ><span>createScope()</span><i></i><span>onScroll()</span><i></i><span>splitText()</span
-          ><i></i><span>createDraggable()</span><i></i><span>createAnimatable()</span><i></i
-          ><span>svg.createDrawable()</span><i></i><span>waapi.animate()</span><i></i
-          ><span>spring()</span><i></i><span>utils.mapRange()</span><i></i>
-        </div>
-      </div>
-
-      <section class="section" id="capabilities">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker">01 / CORE CAPABILITIES</p>
-            <h2 class="section-title">
-              不只是补间，<br /><span class="muted-title">是一套动效语言。</span>
-            </h2>
-          </div>
-          <p class="section-sub">
-            从一条 animate() 到完整的滚动叙事，Anime.js 5
-            把时间、缓动、目标与渲染器拆成可组合的积木。
-            下面每一块，都是真实运行的代码。
+      <section id="toolbox" class="toolbox" data-section="toolbox">
+        <div class="section-heading">
+          <p class="chapter">01 / TOOLBOX</p>
+          <h2>完整的<br /><span class="outline-text">动画工具箱。</span></h2>
+          <p class="section-lede">
+            一套强大的引擎 API 用来写动画，一个可视化编辑器用来细调它们。
+            从代码到时间线，再到导出，全部在同一处完成。
           </p>
+          <div class="section-actions">
+            <a
+              class="button button-light"
+              href="https://animejs.com/documentation"
+              target="_blank"
+              rel="noreferrer"
+              >打开文档 <span>↗</span></a
+            >
+            <a class="text-link" href="https://animejs.com/editor" target="_blank" rel="noreferrer"
+              >了解编辑器 <span>↗</span></a
+            >
+          </div>
         </div>
 
-        <div class="bento">
-          <article class="panel panel-timeline">
-            <div class="panel-head">
-              <span class="panel-index">01</span>
-              <div>
-                <p class="panel-kicker">TIMELINE / STAGGER</p>
-                <h3>时间线，精确到每一帧。</h3>
+        <div class="toolbox-visual">
+          <div class="editor-mock" id="editor-mock">
+            <div class="editor-top">
+              <span class="editor-title"><i></i> anime.timeline</span>
+              <span class="editor-status">60 FPS · LIVE</span>
+            </div>
+            <div class="editor-body">
+              <div class="editor-code">
+                <div>
+                  <span class="ln">01</span><span class="tok-key">const</span> tl =
+                  <span class="tok-fn">createTimeline</span>({
+                </div>
+                <div>
+                  <span class="ln">02</span> <span class="tok-prop">loop</span>:
+                  <span class="tok-bool">true</span>,
+                </div>
+                <div>
+                  <span class="ln">03</span> <span class="tok-prop">defaults</span>: {
+                  <span class="tok-prop">ease</span>: <span class="tok-str">'inOutExpo'</span> }
+                </div>
+                <div><span class="ln">04</span>});</div>
+                <div><span class="ln">05</span></div>
+                <div>
+                  <span class="ln">06</span>tl.<span class="tok-fn">add</span>(<span class="tok-str"
+                    >'.card'</span
+                  >, {
+                </div>
+                <div>
+                  <span class="ln">07</span> <span class="tok-prop">y</span>: [<span class="tok-num"
+                    >40</span
+                  >, <span class="tok-num">0</span>],
+                </div>
+                <div>
+                  <span class="ln">08</span> <span class="tok-prop">opacity</span>: [<span
+                    class="tok-num"
+                    >0</span
+                  >, <span class="tok-num">1</span>],
+                </div>
+                <div>
+                  <span class="ln">09</span> <span class="tok-prop">delay</span>:
+                  <span class="tok-fn">stagger</span>(<span class="tok-num">80</span>)
+                </div>
+                <div><span class="ln">10</span>}, <span class="tok-num">0</span>);</div>
+              </div>
+              <div class="editor-timeline">
+                <div class="timeline-ruler">
+                  <span>0s</span><span>1s</span><span>2s</span><span>3s</span>
+                </div>
+                <div class="timeline-track">
+                  <span class="track-label">card</span>
+                  <span class="track-bar track-bar--a"></span>
+                </div>
+                <div class="timeline-track">
+                  <span class="track-label">text</span>
+                  <span class="track-bar track-bar--b"></span>
+                </div>
+                <div class="timeline-track">
+                  <span class="track-label">svg</span>
+                  <span class="track-bar track-bar--c"></span>
+                </div>
+                <div class="timeline-track">
+                  <span class="track-label">scroll</span>
+                  <span class="track-bar track-bar--d"></span>
+                </div>
+                <div class="playhead" id="editor-playhead"></div>
               </div>
             </div>
-            <p class="panel-desc">
-              createTimeline() 把多个动画、延迟与缓动编排成一条可播放、可倒放、可拖拽的时间轴。
-            </p>
-            <div class="timeline-stage">
-              <div class="timeline-tiles" id="timeline-tiles">
-                <div class="timeline-tile">01</div>
-                <div class="timeline-tile">02</div>
-                <div class="timeline-tile">03</div>
-                <div class="timeline-tile">04</div>
-                <div class="timeline-tile">05</div>
-                <div class="timeline-tile">06</div>
-                <div class="timeline-tile">07</div>
-                <div class="timeline-tile">08</div>
-                <div class="timeline-tile">09</div>
-                <div class="timeline-tile">10</div>
-                <div class="timeline-tile">11</div>
-                <div class="timeline-tile">12</div>
-                <div class="timeline-tile">13</div>
-                <div class="timeline-tile">14</div>
-              </div>
+            <div class="editor-foot">
+              <span><i></i> LIVE PREVIEW</span>
+              <span>ENGINE + EDITOR</span>
             </div>
-            <div class="timeline-controls">
-              <button
-                class="control-button"
-                type="button"
-                data-timeline-action="toggle"
-                aria-label="播放或暂停"
-              >
-                <span class="play-icon">▶</span><span class="control-label">暂停</span>
-              </button>
-              <button
-                class="control-button"
-                type="button"
-                data-timeline-action="reverse"
-                aria-label="倒放"
-              >
-                ↺
-              </button>
-              <button
-                class="control-button"
-                type="button"
-                data-timeline-action="restart"
-                aria-label="重播"
-              >
-                ↻
-              </button>
-              <input
-                class="timeline-progress"
-                id="timeline-progress"
-                type="range"
-                min="0"
-                max="1000"
-                value="0"
-                aria-label="时间线进度"
-              />
-              <span class="timeline-readout" id="timeline-readout">0%</span>
-            </div>
-          </article>
-
-          <article class="panel panel-svg">
-            <div class="panel-head">
-              <span class="panel-index">02</span>
-              <div>
-                <p class="panel-kicker">SVG / DRAWABLE</p>
-                <h3>让线条自己生长。</h3>
-              </div>
-            </div>
-            <p class="panel-desc">
-              svg.createDrawable() 直接操作描边进度，Logo、图表、插画都能逐笔绘制。
-            </p>
-            <div class="svg-stage">
-              <svg viewBox="0 0 320 320" aria-label="SVG 描边动画">
-                <defs>
-                  <linearGradient id="drawGradient" x1="0" y1="0" x2="1" y2="1">
-                    <stop stop-color="#ff5e5b" />
-                    <stop offset=".55" stop-color="#a78bfa" />
-                    <stop offset="1" stop-color="#22d3ee" />
-                  </linearGradient>
-                </defs>
-                <circle class="draw-path" cx="160" cy="160" r="112" />
-                <circle class="draw-path" cx="160" cy="160" r="76" />
-                <path class="draw-path" d="M160 34 250 160 160 286 70 160Z" />
-                <path class="draw-path" d="M160 84 204 160 160 236 116 160Z" />
-                <path class="draw-path" d="M160 34v252M70 160h180" />
-              </svg>
-              <span class="svg-label">stroke-dashoffset → draw</span>
-            </div>
-            <button class="mini-button" type="button" data-replay="svg">↻ 重绘</button>
-          </article>
-
-          <article class="panel panel-text">
-            <div class="panel-head">
-              <span class="panel-index">03</span>
-              <div>
-                <p class="panel-kicker">TEXT / SPLIT</p>
-                <h3>文字，也可以有节奏。</h3>
-              </div>
-            </div>
-            <p class="panel-desc">splitText() 把段落拆成行、词、字符，逐字编排入场与悬停反馈。</p>
-            <h4 class="split-copy" id="split-copy">MOTION IS A LANGUAGE</h4>
-            <div class="text-foot">
-              <span>HOVER THE LETTERS</span>
-              <button class="mini-button" type="button" data-replay="text">↻ 重播</button>
-            </div>
-          </article>
-
-          <article class="panel panel-drag">
-            <div class="panel-head">
-              <span class="panel-index">04</span>
-              <div>
-                <p class="panel-kicker">DRAGGABLE / SPRING</p>
-                <h3>拖拽，带一点物理。</h3>
-              </div>
-            </div>
-            <p class="panel-desc">createDraggable() 内置容器约束、惯性、吸附与弹簧回弹。</p>
-            <div class="drag-zone" id="drag-zone">
-              <div class="drag-grid"></div>
-              <div class="drag-puck" id="drag-puck"><span>DRAG</span></div>
-              <div class="drag-readout" id="drag-readout">x 0 · y 0 · v 0.00</div>
-            </div>
-          </article>
-
-          <article class="panel panel-canvas">
-            <div class="panel-head">
-              <span class="panel-index">05</span>
-              <div>
-                <p class="panel-kicker">CANVAS2D / JS OBJECTS</p>
-                <h3>Canvas2D，粒子级的自由。</h3>
-              </div>
-            </div>
-            <p class="panel-desc">
-              把普通 JS 对象交给 animate()，再用 Canvas2D
-              渲染。成千上万的粒子，也只是另一组可动画的值。
-            </p>
-            <div class="canvas-wrap">
-              <canvas id="particle-canvas" aria-label="Canvas2D 粒子动画"></canvas>
-              <div class="canvas-overlay">
-                <span>POINTER ATTRACTION</span>
-                <span id="canvas-readout">90 particles · 60 fps</span>
-              </div>
-            </div>
-          </article>
+          </div>
+          <div class="toolbox-caption">
+            <span>WRITE</span><span>FINE-TUNE</span><span>EXPORT</span>
+          </div>
         </div>
       </section>
 
-      <section class="scroll-story" id="scroll-story">
+      <section id="timeline" class="feature feature--timeline" data-section="timeline">
+        <div class="feature-copy">
+          <p class="chapter">02 / TIMELINE</p>
+          <h2>像钟表一样<br /><span class="accent-text">精确运转。</span></h2>
+          <p class="feature-lede">
+            用 Timeline 编排多个动画、延迟与缓动。播放、暂停、倒放、拖拽进度，
+            每一个回调都与时间线保持同步。
+          </p>
+          <ul class="feature-links">
+            <li>
+              <a
+                href="https://animejs.com/documentation/timeline/add-animations"
+                target="_blank"
+                rel="noreferrer"
+                >同步多个动画 <span>↗</span></a
+              >
+            </li>
+            <li>
+              <a
+                href="https://animejs.com/documentation/timeline/time-position"
+                target="_blank"
+                rel="noreferrer"
+                >高级时间位置 <span>↗</span></a
+              >
+            </li>
+            <li>
+              <a
+                href="https://animejs.com/documentation/timeline/timeline-playback-settings"
+                target="_blank"
+                rel="noreferrer"
+                >播放设置 <span>↗</span></a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="feature-demo">
+          <div class="clock" id="clock">
+            <div class="clock-ticks">
+              <span style="--i: 0"></span><span style="--i: 1"></span><span style="--i: 2"></span>
+              <span style="--i: 3"></span><span style="--i: 4"></span><span style="--i: 5"></span>
+              <span style="--i: 6"></span><span style="--i: 7"></span><span style="--i: 8"></span>
+              <span style="--i: 9"></span><span style="--i: 10"></span><span style="--i: 11"></span>
+            </div>
+            <div class="clock-arcs">
+              <span class="clock-arc clock-arc--a"></span>
+              <span class="clock-arc clock-arc--b"></span>
+              <span class="clock-arc clock-arc--c"></span>
+            </div>
+            <div class="clock-hand" id="clock-hand"><span></span></div>
+            <div class="clock-center"><strong>5</strong><span>ANIME.JS</span></div>
+            <div class="clock-readout" id="clock-readout">00:00.00</div>
+          </div>
+          <div class="clock-controls">
+            <button
+              class="control-button"
+              type="button"
+              data-clock-action="toggle"
+              aria-label="播放或暂停"
+            >
+              <span class="play-icon">❚❚</span><span class="control-label">暂停</span>
+            </button>
+            <button
+              class="control-button"
+              type="button"
+              data-clock-action="reverse"
+              aria-label="倒放"
+            >
+              ↺
+            </button>
+            <button
+              class="control-button"
+              type="button"
+              data-clock-action="restart"
+              aria-label="重播"
+            >
+              ↻
+            </button>
+            <input
+              id="clock-progress"
+              class="timeline-progress"
+              type="range"
+              min="0"
+              max="1000"
+              value="0"
+              aria-label="时间线进度"
+            />
+            <span class="timeline-readout" id="clock-percent">0%</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="text" class="feature feature--text" data-section="text">
+        <div class="feature-copy">
+          <p class="chapter">03 / TEXT</p>
+          <h2>文字，<br /><span class="accent-text">也有物理。</span></h2>
+          <p class="feature-lede">
+            把段落拆成行、词、字符，再逐字编排入场、悬停与滚动效果。 ScrambleText
+            让文字在随机字符中逐渐显形。
+          </p>
+          <ul class="feature-links">
+            <li>
+              <a
+                href="https://animejs.com/documentation/text/scrambletext"
+                target="_blank"
+                rel="noreferrer"
+                >文字扰乱 <span>↗</span></a
+              >
+            </li>
+            <li>
+              <a
+                href="https://animejs.com/documentation/text/splittext"
+                target="_blank"
+                rel="noreferrer"
+                >文字拆分 <span>↗</span></a
+              >
+            </li>
+            <li>
+              <a
+                href="https://animejs.com/documentation/text/splittext/textsplitter-methods/addeffect"
+                target="_blank"
+                rel="noreferrer"
+                >响应式拆分效果 <span>↗</span></a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="feature-demo text-demo">
+          <p class="scramble-label" id="scramble-label">TEXT / SPLIT / SCRAMBLE</p>
+          <h3 class="split-title" id="split-title">MOTION<br />IS A<br />LANGUAGE</h3>
+          <div class="demo-foot">
+            <span>HOVER THE LETTERS</span>
+            <button class="mini-button" type="button" data-replay="text">↻ REPLAY</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="scroll" class="feature feature--scroll" data-section="scroll">
         <div class="scroll-track" id="scroll-track">
           <div class="scroll-sticky">
-            <div class="scroll-head">
-              <p class="section-kicker">02 / SCROLL-DRIVEN</p>
-              <h2 class="section-title">滚动，<span class="gradient-text">也是时间线。</span></h2>
-              <p class="section-sub">
-                onScroll() 把页面滚动进度直接映射到动画时间轴。没有手写 scroll 监听，没有掉帧的
-                offsetTop。
+            <div class="feature-copy">
+              <p class="chapter">04 / SCROLL</p>
+              <h2>滚动，<br /><span class="accent-text">也是时间线。</span></h2>
+              <p class="feature-lede">
+                Scroll Observer 把页面滚动进度直接映射到动画时间轴。
+                没有手写 scroll 监听，没有掉帧的 offsetTop。
               </p>
+              <ul class="feature-links">
+                <li>
+                  <a
+                    href="https://animejs.com/documentation/events/onscroll/scrollobserver-synchronisation-modes"
+                    target="_blank"
+                    rel="noreferrer"
+                    >多种同步模式 <span>↗</span></a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://animejs.com/documentation/events/onscroll/scrollobserver-thresholds"
+                    target="_blank"
+                    rel="noreferrer"
+                    >高级阈值 <span>↗</span></a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://animejs.com/documentation/events/onscroll/scrollobserver-callbacks"
+                    target="_blank"
+                    rel="noreferrer"
+                    >完整回调 <span>↗</span></a
+                  >
+                </li>
+              </ul>
             </div>
-            <div class="scroll-progress"><span id="scroll-progress-bar"></span></div>
-            <div class="scroll-cards">
-              <article class="scroll-card">
-                <span class="scroll-card-index">01</span>
-                <h3>CSS / SVG</h3>
-                <p>同一套属性 API，同时驱动 DOM 样式与 SVG 描边。</p>
-                <div class="scroll-card-visual scroll-card-visual--css"></div>
-              </article>
-              <article class="scroll-card">
-                <span class="scroll-card-index">02</span>
-                <h3>HTML / Text</h3>
-                <p>拆行、拆词、拆字符，滚动进度就是排版节奏。</p>
-                <div class="scroll-card-visual scroll-card-visual--text">Aa</div>
-              </article>
-              <article class="scroll-card">
-                <span class="scroll-card-index">03</span>
-                <h3>Canvas / WebGL</h3>
-                <p>把同一组时间值交给 2D、WebGL 或 WebGPU 渲染器。</p>
-                <div class="scroll-card-visual scroll-card-visual--canvas"></div>
-              </article>
-            </div>
-            <div class="scroll-foot">
-              <span id="scroll-percent">0%</span>
-              <span>scroll to scrub</span>
+            <div class="scroll-demo">
+              <div class="scroll-progress"><span id="scroll-progress-bar"></span></div>
+              <div class="scroll-cards">
+                <article class="scroll-card">
+                  <span class="scroll-card-index">01</span>
+                  <h3>CSS / SVG</h3>
+                  <p>同一套属性 API，同时驱动 DOM 样式与 SVG 描边。</p>
+                  <div class="scroll-card-visual scroll-card-visual--a"></div>
+                </article>
+                <article class="scroll-card">
+                  <span class="scroll-card-index">02</span>
+                  <h3>HTML / Text</h3>
+                  <p>拆行、拆词、拆字符，滚动进度就是排版节奏。</p>
+                  <div class="scroll-card-visual scroll-card-visual--b">Aa</div>
+                </article>
+                <article class="scroll-card">
+                  <span class="scroll-card-index">03</span>
+                  <h3>Canvas / WebGL</h3>
+                  <p>把同一组时间值交给 2D、WebGL 或 WebGPU 渲染器。</p>
+                  <div class="scroll-card-visual scroll-card-visual--c"></div>
+                </article>
+              </div>
+              <div class="scroll-foot">
+                <span id="scroll-percent">0%</span><span>SCROLL TO SCRUB</span>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="section" id="lab">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker">03 / MOTION LAB</p>
-            <h2 class="section-title">
-              调一条属于你的<br /><span class="muted-title">缓动曲线。</span>
-            </h2>
+      <section id="layout" class="feature feature--layout" data-section="layout">
+        <div class="feature-copy">
+          <p class="chapter">05 / LAYOUT</p>
+          <h2>布局变化，<br /><span class="accent-text">也能补间。</span></h2>
+          <p class="feature-lede">
+            Layout API 自动记录元素位置，在 display、grid、flex 或 DOM 顺序变化时，
+            把旧位置和新位置连成一段动画。
+          </p>
+          <ul class="feature-links">
+            <li>
+              <a
+                href="https://animejs.com/documentation/layout/usage/css-display-property-animation"
+                target="_blank"
+                rel="noreferrer"
+                >CSS display 动画 <span>↗</span></a
+              >
+            </li>
+            <li>
+              <a
+                href="https://animejs.com/documentation/layout/states-parameters"
+                target="_blank"
+                rel="noreferrer"
+                >进入 / 离开状态 <span>↗</span></a
+              >
+            </li>
+            <li>
+              <a
+                href="https://animejs.com/documentation/layout/usage/staggered-layout-animation"
+                target="_blank"
+                rel="noreferrer"
+                >交错布局过渡 <span>↗</span></a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="feature-demo layout-demo">
+          <div class="layout-controls">
+            <button type="button" data-layout="tiles" class="is-active">TILES</button>
+            <button type="button" data-layout="list">LIST</button>
+            <button type="button" data-layout="grid">GRID</button>
           </div>
-          <p class="section-sub">
-            实时修改 duration 与 ease，看看同一段动画如何改变性格。所有参数都直接写进 Anime.js 的
-            animate()。
+          <div id="layout-cards" class="layout-cards layout-tiles">
+            <article class="layout-card"><span>01</span><strong>Timeline</strong></article>
+            <article class="layout-card"><span>02</span><strong>Text</strong></article>
+            <article class="layout-card"><span>03</span><strong>Scroll</strong></article>
+            <article class="layout-card"><span>04</span><strong>Layout</strong></article>
+            <article class="layout-card"><span>05</span><strong>SVG</strong></article>
+            <article class="layout-card"><span>06</span><strong>Canvas</strong></article>
+          </div>
+          <div class="demo-foot"><span>CLICK A VIEW</span><span>createLayout()</span></div>
+        </div>
+      </section>
+
+      <section id="svg" class="feature feature--svg" data-section="svg">
+        <div class="feature-copy">
+          <p class="chapter">06 / SVG</p>
+          <h2>线条、路径、<br /><span class="accent-text">形状。</span></h2>
+          <p class="feature-lede">
+            用 createDrawable 逐笔绘制，用 createMotionPath 让元素沿路径运动，
+            再用 morphTo 在两个形状之间变形。
+          </p>
+          <ul class="feature-links">
+            <li>
+              <a
+                href="https://animejs.com/documentation/svg/createdrawable"
+                target="_blank"
+                rel="noreferrer"
+                >线条绘制 <span>↗</span></a
+              >
+            </li>
+            <li>
+              <a
+                href="https://animejs.com/documentation/svg/createmotionpath"
+                target="_blank"
+                rel="noreferrer"
+                >运动路径 <span>↗</span></a
+              >
+            </li>
+            <li>
+              <a
+                href="https://animejs.com/documentation/svg/morphto"
+                target="_blank"
+                rel="noreferrer"
+                >形状变形 <span>↗</span></a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="feature-demo svg-demo">
+          <svg class="svg-art" viewBox="0 0 640 640" aria-label="SVG 绘制与运动路径动画">
+            <defs>
+              <linearGradient id="svgGradient" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#ff5e5b" />
+                <stop offset=".48" stop-color="#b388ff" />
+                <stop offset="1" stop-color="#5eead4" />
+              </linearGradient>
+              <filter id="svgGlow">
+                <feGaussianBlur stdDeviation="3" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <path
+              id="svg-motion-path"
+              class="motion-path"
+              d="M320 72c120 0 218 72 218 178 0 118-98 208-218 208S102 368 102 250C102 144 200 72 320 72Z"
+            />
+            <path class="svg-path" d="M320 96 512 320 320 544 128 320Z" />
+            <path class="svg-path" d="M320 156 448 320 320 484 192 320Z" />
+            <circle class="svg-path" cx="320" cy="320" r="128" />
+            <path class="svg-path" d="M320 96v448M128 320h384" />
+            <circle id="svg-probe" class="svg-probe" cx="320" cy="72" r="7" />
+          </svg>
+          <div class="demo-foot">
+            <span>DRAW / MOTION PATH</span>
+            <button class="mini-button" type="button" data-replay="svg">↻ REPLAY</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="canvas" class="feature feature--canvas" data-section="canvas">
+        <div class="feature-copy">
+          <p class="chapter">07 / CANVAS</p>
+          <h2>粒子级的<br /><span class="accent-text">自由。</span></h2>
+          <p class="feature-lede">
+            把普通 JS 对象交给 animate()，再用 Canvas2D 渲染。
+            同一套时间值也可以交给 WebGL、WebGPU 或 Three.js 适配器。
+          </p>
+          <ul class="feature-links">
+            <li>
+              <a
+                href="https://animejs.com/documentation/adapters/threejs-adapter/threejs-transforms-adapter"
+                target="_blank"
+                rel="noreferrer"
+                >Three.js 适配器 <span>↗</span></a
+              >
+            </li>
+            <li>
+              <a
+                href="https://animejs.com/documentation/animation/animatable"
+                target="_blank"
+                rel="noreferrer"
+                >Animatable <span>↗</span></a
+              >
+            </li>
+            <li>
+              <a href="https://animejs.com/documentation/draggable" target="_blank" rel="noreferrer"
+                >Draggable <span>↗</span></a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="feature-demo canvas-demo">
+          <div class="canvas-stage">
+            <canvas id="particle-canvas" aria-label="Canvas2D 粒子动画"></canvas>
+            <div class="canvas-drag-zone" id="drag-zone">
+              <div class="drag-puck" id="drag-puck"><span>DRAG</span></div>
+            </div>
+            <div class="canvas-hud">
+              <span>CANVAS2D</span><span id="canvas-readout">90 PARTICLES · 60 FPS</span>
+            </div>
+          </div>
+          <div class="demo-foot"><span>POINTER ATTRACTION</span><span>DRAG THE CORE</span></div>
+        </div>
+      </section>
+
+      <section id="modules" class="modules" data-section="modules">
+        <div class="modules-head">
+          <p class="chapter">08 / MODULES</p>
+          <h2>轻量、模块化，<br />按需加载。</h2>
+          <p>
+            Anime.js 5 的每一个能力都是独立模块。只引入你需要的部分，
+            让动画引擎保持轻盈。
           </p>
         </div>
-
-        <div class="lab-grid">
-          <div class="code-panel">
-            <div class="code-bar">
-              <span class="code-dot code-dot--red"></span>
-              <span class="code-dot code-dot--yellow"></span>
-              <span class="code-dot code-dot--green"></span>
-              <span class="code-file">motion.ts</span>
-            </div>
-            <pre><code><span class="tok-key">import</span> { <span class="tok-fn">animate</span> } <span class="tok-key">from</span> <span class="tok-str">'animejs'</span>;
-
-<span class="tok-fn">animate</span>(<span class="tok-str">'.lab-orb'</span>, {
-  x: <span class="tok-num" id="code-x">220</span>,
-  rotate: <span class="tok-num">180</span>,
-  scale: <span class="tok-num">0.72</span>,
-  duration: <span class="tok-num" id="code-duration">1200</span>,
-  ease: <span class="tok-str" id="code-ease">'inOutExpo'</span>,
-  loop: <span class="tok-bool" id="code-loop">true</span>,
-  alternate: <span class="tok-bool" id="code-alternate">true</span>
-});</code></pre>
-            <div class="code-foot">
-              <span class="code-led"></span>
-              <span>live preview · HMR connected</span>
-            </div>
+        <div class="modules-body">
+          <div class="bundle-number">
+            <strong>49.42</strong>
+            <span>KB · FULL BUNDLE</span>
+            <small>TREE-SHAKABLE · ZERO RUNTIME DEPS</small>
           </div>
-
-          <div class="lab-stage">
-            <div class="lab-track">
-              <div class="lab-orb" id="lab-orb"></div>
-              <span class="lab-track-label">x → 220</span>
-            </div>
-            <div class="lab-controls">
-              <label class="control-field">
-                <span>EASE</span>
-                <select id="lab-ease">
-                  <option value="inOutExpo">inOutExpo</option>
-                  <option value="out(4)">out(4)</option>
-                  <option value="inOutQuint">inOutQuint</option>
-                  <option value="outElastic(1, .5)">outElastic(1, .5)</option>
-                  <option value="inOutBack(1.7)">inOutBack(1.7)</option>
-                </select>
-              </label>
-              <label class="control-field">
-                <span>DURATION <b id="lab-duration-value">1200ms</b></span>
-                <input
-                  id="lab-duration"
-                  type="range"
-                  min="400"
-                  max="2400"
-                  step="100"
-                  value="1200"
-                />
-              </label>
-              <label class="switch-field">
-                <input id="lab-loop" type="checkbox" checked />
-                <span class="switch-ui"></span>
-                <span>LOOP</span>
-              </label>
-              <button class="button button-primary button-lab" id="lab-play" type="button">
-                播放
-              </button>
-            </div>
-            <div class="waapi-strip">
-              <span class="waapi-dot" id="waapi-dot"></span>
-              <span>WAAPI</span>
-              <span class="waapi-copy">native keyframes · same easing language</span>
-            </div>
+          <div class="module-list">
+            <div class="module-row"><span>Timer</span><i style="--w: 18%"></i><b>2.75</b></div>
+            <div class="module-row"><span>Animation</span><i style="--w: 52%"></i><b>7.28</b></div>
+            <div class="module-row"><span>Timeline</span><i style="--w: 20%"></i><b>2.74</b></div>
+            <div class="module-row"><span>Scroll</span><i style="--w: 30%"></i><b>4.03</b></div>
+            <div class="module-row"><span>SVG</span><i style="--w: 12%"></i><b>1.10</b></div>
+            <div class="module-row"><span>Text</span><i style="--w: 28%"></i><b>4.06</b></div>
+            <div class="module-row"><span>Draggable</span><i style="--w: 40%"></i><b>5.74</b></div>
+            <div class="module-row"><span>Layout</span><i style="--w: 42%"></i><b>5.96</b></div>
+            <div class="module-row"><span>Scope</span><i style="--w: 8%"></i><b>0.71</b></div>
+            <div class="module-row"><span>WAAPI</span><i style="--w: 16%"></i><b>2.23</b></div>
           </div>
         </div>
       </section>
 
-      <section class="section" id="stack">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker">04 / TOOLCHAIN</p>
-            <h2 class="section-title">
-              一套面向未来的<br /><span class="muted-title">工具链。</span>
-            </h2>
+      <section id="start" class="start" data-section="start">
+        <p class="chapter">09 / START</p>
+        <h2>现在，<br /><span class="accent-text">开始动起来。</span></h2>
+        <p class="start-lede">从一条 animate() 开始，或者直接打开文档。下一帧，等你来编排。</p>
+        <div class="start-actions">
+          <div class="install-chip install-chip--large">
+            <code>npm i animejs</code>
+            <button class="copy-button" type="button" data-copy="npm i animejs">COPY</button>
           </div>
-          <p class="section-sub">
-            Vite+ 统一开发、检查、测试与构建；pnpm 管理依赖；Anime.js 负责运动。
-            这是这个站点现在真正运行的栈。
-          </p>
-        </div>
-
-        <div class="stack-grid">
-          <article class="stack-card stack-card--accent">
-            <span class="stack-label">TOOLCHAIN</span>
-            <strong>Vite+ 1.8</strong>
-            <p>dev · check · test · build</p>
-          </article>
-          <article class="stack-card">
-            <span class="stack-label">BUILD</span>
-            <strong>Vite 8.3</strong>
-            <p>Rolldown · 原生 ESM · HMR</p>
-          </article>
-          <article class="stack-card">
-            <span class="stack-label">STYLE</span>
-            <strong>Tailwind CSS 4.3</strong>
-            <p>CSS-first · 设计令牌</p>
-          </article>
-          <article class="stack-card">
-            <span class="stack-label">TYPES</span>
-            <strong>TypeScript 7.0</strong>
-            <p>strict · tsgo</p>
-          </article>
-          <article class="stack-card">
-            <span class="stack-label">TEST</span>
-            <strong>Vitest 5.1</strong>
-            <p>Node · Browser Mode</p>
-          </article>
-          <article class="stack-card">
-            <span class="stack-label">PACKAGES</span>
-            <strong>pnpm 12</strong>
-            <p>硬链接 · 严格依赖</p>
-          </article>
-          <article class="stack-card">
-            <span class="stack-label">QUALITY</span>
-            <strong>Oxlint + Oxfmt</strong>
-            <p>Rust 级 lint / format</p>
-          </article>
-          <article class="stack-card">
-            <span class="stack-label">MOTION</span>
-            <strong>Anime.js 5.0</strong>
-            <p>Timeline · Scroll · Canvas</p>
-          </article>
-          <article class="stack-card">
-            <span class="stack-label">DEPLOY</span>
-            <strong>GitHub Pages</strong>
-            <p>静态产物 · CNAME</p>
-          </article>
-        </div>
-
-        <div class="terminal">
-          <div class="terminal-bar">
-            <span>anime-cn — zsh</span>
-            <span class="terminal-status">● ready</span>
-          </div>
-          <pre><code><span class="term-prompt">$</span> pnpm install
-<span class="term-prompt">$</span> pnpm dev
-<span class="term-prompt">$</span> pnpm check
-<span class="term-prompt">$</span> pnpm build
-
-<span class="term-muted"># Vite+ 1.8.0 · Vite 8.3.8001 · Vitest 5.1.1</span>
-<span class="term-muted"># Anime.js 5.0.0 · Tailwind CSS 4.3.5 · pnpm 12.25.1</span></code></pre>
-        </div>
-      </section>
-
-      <section class="section cta-section" id="start">
-        <div class="cta-card">
-          <p class="section-kicker">READY TO MOVE</p>
-          <h2>把想法，<span class="gradient-text">变成运动。</span></h2>
-          <p class="cta-sub">从一条 animate() 开始，或者直接打开文档。下一帧，等你来编排。</p>
-          <div class="install-line">
-            <code>pnpm add animejs@5.0.0</code>
-            <button id="copy-install" type="button" aria-label="复制安装命令">复制</button>
-          </div>
-          <div class="cta-actions">
-            <a
-              class="button button-primary"
-              href="https://animejs.com/documentation"
-              target="_blank"
-              rel="noreferrer"
-              >阅读文档 <span>↗</span></a
-            >
-            <a
-              class="button button-ghost"
-              href="https://github.com/juliangarnier/anime"
-              target="_blank"
-              rel="noreferrer"
-              >GitHub <span>↗</span></a
-            >
-          </div>
+          <a
+            class="button button-light"
+            href="https://animejs.com/documentation"
+            target="_blank"
+            rel="noreferrer"
+            >阅读文档 <span>↗</span></a
+          >
+          <a
+            class="button button-ghost"
+            href="https://github.com/juliangarnier/anime"
+            target="_blank"
+            rel="noreferrer"
+            >GitHub <span>↗</span></a
+          >
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
+      <div class="footer-marquee" aria-hidden="true">
+        <div class="footer-marquee-track">
+          <span>ANIMATION</span><i></i><span>TIMELINE</span><i></i><span>SVG</span><i></i
+          ><span>SCROLL</span><i></i><span>CANVAS</span><i></i><span>LAYOUT</span><i></i>
+          <span>ANIMATION</span><i></i><span>TIMELINE</span><i></i><span>SVG</span><i></i
+          ><span>SCROLL</span><i></i><span>CANVAS</span><i></i><span>LAYOUT</span><i></i>
+        </div>
+      </div>
       <div class="footer-inner">
         <div class="footer-brand">
-          <span class="brand-name">anime<span>.js</span></span>
-          <span>中文体验站 · 非官方</span>
+          <span class="brand-word">anime<span>.js</span></span
+          ><span>5.0 中文体验站 · 非官方</span>
         </div>
-        <p>
-          基于
-          <a href="https://github.com/juliangarnier/anime" target="_blank" rel="noreferrer"
-            >Anime.js</a
-          >
-          5.0.0 · MIT License · 由 Vite+ 与 pnpm 构建
-        </p>
         <div class="footer-links">
-          <a href="https://animejs.com/documentation" target="_blank" rel="noreferrer">文档</a>
-          <a href="https://github.com/juliangarnier/anime/releases" target="_blank" rel="noreferrer"
-            >更新日志</a
+          <a href="https://github.com/juliangarnier/anime" target="_blank" rel="noreferrer"
+            >GITHUB</a
           >
-          <a href="https://github.com/bbylw/anime-cn" target="_blank" rel="noreferrer">本站源码</a>
+          <a href="https://animejs.com/documentation" target="_blank" rel="noreferrer">DOCS</a>
+          <a href="https://github.com/juliangarnier/anime/releases" target="_blank" rel="noreferrer"
+            >RELEASES</a
+          >
+          <a href="https://github.com/bbylw/anime-cn" target="_blank" rel="noreferrer">SOURCE</a>
         </div>
+        <span class="footer-stack">VITE+ / PNPM / TYPESCRIPT / TAILWIND 4</span>
       </div>
     </footer>
   </body>

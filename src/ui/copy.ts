@@ -1,19 +1,21 @@
-import { $ } from '../lib/dom';
+import { $$ } from '../lib/dom';
 
 export function initCopy(): void {
-  const button = $<HTMLButtonElement>('#copy-install');
-  const command = 'pnpm add animejs@5.0.0';
+  $$<HTMLButtonElement>('[data-copy]').forEach((button) => {
+    const command = button.dataset.copy ?? 'npm i animejs';
+    const original = button.textContent ?? 'COPY';
 
-  button.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(command);
-      button.textContent = '已复制';
-    } catch {
-      button.textContent = command;
-    }
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(command);
+        button.textContent = 'COPIED';
+      } catch {
+        button.textContent = 'SELECT';
+      }
 
-    window.setTimeout(() => {
-      button.textContent = '复制';
-    }, 1600);
+      window.setTimeout(() => {
+        button.textContent = original;
+      }, 1600);
+    });
   });
 }

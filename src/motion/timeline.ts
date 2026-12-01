@@ -1,15 +1,24 @@
 import { createTimeline, stagger } from 'animejs';
-import { $, $$ } from '../lib/dom';
+import { $ } from '../lib/dom';
+
+const LOOP_MS = 4000;
+
+function formatClock(progress: number): string {
+  const total = Math.round(progress * LOOP_MS);
+  const seconds = Math.floor(total / 1000);
+  const centiseconds = Math.floor((total % 1000) / 10);
+  return `00:0${seconds}.${String(centiseconds).padStart(2, '0')}`;
+}
 
 export function initTimeline(reducedMotion: boolean): void {
-  const progress = $<HTMLInputElement>('#timeline-progress');
-  const readout = $<HTMLElement>('#timeline-readout');
-  const toggle = $<HTMLButtonElement>('[data-timeline-action="toggle"]');
+  const progress = $<HTMLInputElement>('#clock-progress');
+  const percent = $<HTMLElement>('#clock-percent');
+  const readout = $<HTMLElement>('#clock-readout');
+  const toggle = $<HTMLButtonElement>('[data-clock-action="toggle"]');
   const toggleIcon = $<HTMLElement>('.play-icon', toggle);
   const toggleLabel = $<HTMLElement>('.control-label', toggle);
-  const reverse = $<HTMLButtonElement>('[data-timeline-action="reverse"]');
-  const restart = $<HTMLButtonElement>('[data-timeline-action="restart"]');
-  const tiles = $$<HTMLElement>('.timeline-tile');
+  const reverse = $<HTMLButtonElement>('[data-clock-action="reverse"]');
+  const restart = $<HTMLButtonElement>('[data-clock-action="restart"]');
 
   if (reducedMotion) {
     toggle.disabled = true;
@@ -29,27 +38,46 @@ export function initTimeline(reducedMotion: boolean): void {
 
   const timeline = createTimeline({
     loop: true,
-    alternate: true,
     defaults: {
-      duration: 900,
-      ease: 'inOutExpo',
+      duration: LOOP_MS,
+      ease: 'linear',
     },
     onUpdate: (self) => {
       const value = Math.round(self.iterationProgress * 1000);
       progress.value = String(value);
-      readout.textContent = `${Math.round(self.iterationProgress * 100)}%`;
+      percent.textContent = `${Math.round(self.iterationProgress * 100)}%`;
+      readout.textContent = formatClock(self.iterationProgress);
     },
     onPause: () => setPlayingState(false),
   });
 
   timeline.add(
-    tiles,
+    '.clock-hand',
     {
-      y: [0, -13],
-      rotate: [0, 42],
-      scale: [1, 0.78],
-      opacity: [1, 0.62],
-      delay: stagger(42, { from: 'center' }),
+      rotate: 360,
+      duration: LOOP_MS,
+      ease: 'linear',
+    },
+    0,
+  );
+
+  timeline.add(
+    '.clock-arcs',
+    {
+      rotate: -360,
+      duration: LOOP_MS,
+      ease: 'linear',
+    },
+    0,
+  );
+
+  timeline.add(
+    '.clock-ticks span',
+    {
+      opacity: [0.35, 1, 0.35],
+      duration: 420,
+      delay: stagger(300, { from: 'first' }),
+      ease: 'inOut(2)',
     },
     0,
   );
@@ -82,7 +110,8 @@ export function initTimeline(reducedMotion: boolean): void {
     const value = Number(progress.value);
     timeline.pause();
     timeline.iterationProgress = value / 1000;
-    readout.textContent = `${Math.round(value / 10)}%`;
+    percent.textContent = `${Math.round(value / 10)}%`;
+    readout.textContent = formatClock(value / 1000);
     setPlayingState(false);
   });
 }

@@ -3,7 +3,7 @@ import { $ } from '../lib/dom';
 
 export function initDrag(reducedMotion: boolean): void {
   const puck = $<HTMLElement>('#drag-puck');
-  const readout = $<HTMLElement>('#drag-readout');
+  const readout = $<HTMLElement>('#canvas-readout');
 
   createDraggable(puck, {
     container: '#drag-zone',
