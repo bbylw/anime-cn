@@ -1,16 +1,13 @@
 # Anime.js
 
 <p align="center">
-  <picture align="center">
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juliangarnier/anime/master/assets/images/animejs-v4-logo-animation-dark.gif">
-    <img align="center" alt="Anime.js V4 logo animation" src="https://raw.githubusercontent.com/juliangarnier/anime/master/assets/images/animejs-v4-logo-animation.gif" width="560">
-  </picture>
+  <img align="center" alt="Anime.js v5 编辑器 Logo 动画" src="https://raw.githubusercontent.com/juliangarnier/anime/master/assets/images/animejs-v5-editor-logo.png" width="812">
 </p>
 
 <p align="center">
   <strong>
-  <em>Anime.js</em> 是一个快速、多用途、轻量级的 JavaScript 动画库，拥有简单而强大的 API。<br>
-  它可以作用于 CSS 属性、SVG、DOM 属性和 JavaScript 对象。
+  <em>Anime.js</em> 是一个快速、多用途、轻量级的 Web 动画引擎，拥有简单而强大的 API 和可视化编辑器。<br>
+  它可以作用于 CSS、SVG、HTML、WebGL、WebGPU 与 Canvas2D 对象。
   </strong>
 </p>
 
@@ -22,7 +19,7 @@
 
 ## 赞助商
 
-Anime.js 完全免费，并且只有在我们的赞助商帮助下才得以实现。
+Anime.js 完全免费，并且只有在赞助商的帮助下才得以实现。
 请通过 <a target="_blank" href="https://github.com/sponsors/juliangarnier">GitHub Sponsors</a> 赞助我们，帮助项目持续健康发展。
 
 ### 铂金赞助商
@@ -31,26 +28,18 @@ Anime.js 完全免费，并且只有在我们的赞助商帮助下才得以实�
   <tbody>
     <tr>
       <td>
-        <a target="_blank" href="https://ice.io/?ref=animejs">
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juliangarnier/anime/master/assets/sponsors/ice-open-network-logomark.png?v=200126">
-            <img align="center" src="https://raw.githubusercontent.com/juliangarnier/anime/master/assets/sponsors/ice-open-network-logomark-dark.png?v=200126" width="310">
-          </picture>
-        </a>
-      </td>
-      <td>
-        <a target="_blank" href="https://hyperswitch.io/?utm_source=julian&utm_medium=github&utm_campaign=animejs_sponsorship">
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juliangarnier/anime/master/assets/sponsors/juspay-logomark.png?v=200126">
-            <img align="center" src="https://raw.githubusercontent.com/juliangarnier/anime/master/assets/sponsors/juspay-logomark-dark.png?v=200126" width="310">
-          </picture>
+        <a target="_blank" href="https://github.com/sponsors/juliangarnier">
+          <img align="center" src="https://raw.githubusercontent.com/juliangarnier/anime/master/assets/sponsors/placeholder-large.png?v=200126" width="310">
         </a>
       </td>
       <td>
         <a target="_blank" href="https://github.com/sponsors/juliangarnier">
-          <picture>
-            <img align="center" src="https://raw.githubusercontent.com/juliangarnier/anime/master/assets/sponsors/placeholder-large.png?v=200126" width="310">
-          </picture>
+          <img align="center" src="https://raw.githubusercontent.com/juliangarnier/anime/master/assets/sponsors/placeholder-large.png?v=200126" width="310">
+        </a>
+      </td>
+      <td>
+        <a target="_blank" href="https://github.com/sponsors/juliangarnier">
+          <img align="center" src="https://raw.githubusercontent.com/juliangarnier/anime/master/assets/sponsors/placeholder-large.png?v=200126" width="310">
         </a>
       </td>
     </tr>
@@ -71,50 +60,39 @@ Anime.js 完全免费，并且只有在我们的赞助商帮助下才得以实�
         </a>
       </td>
       <td>
-        <a target="_blank" href="https://inspatialapp.com/?ref=animejs">
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juliangarnier/anime/master/assets/sponsors/inspatial-logomark.png?v=200126">
-            <img align="center" src="https://raw.githubusercontent.com/juliangarnier/anime/master/assets/sponsors/inspatial-logomark-dark.png?v=200126" width="141">
-          </picture>
+        <a target="_blank" href="https://github.com/sponsors/juliangarnier">
+          <img align="center" src="https://raw.githubusercontent.com/juliangarnier/anime/master/assets/sponsors/placeholder-small.png?v=200126" width="141">
         </a>
       </td>
       <td>
         <a target="_blank" href="https://github.com/sponsors/juliangarnier">
-          <picture>
-            <img align="center" src="https://raw.githubusercontent.com/juliangarnier/anime/master/assets/sponsors/placeholder-small.png?v=200126" width="141">
-          </picture>
+          <img align="center" src="https://raw.githubusercontent.com/juliangarnier/anime/master/assets/sponsors/placeholder-small.png?v=200126" width="141">
         </a>
       </td>
       <td>
         <a target="_blank" href="https://github.com/sponsors/juliangarnier">
-          <picture>
-            <img align="center" src="https://raw.githubusercontent.com/juliangarnier/anime/master/assets/sponsors/placeholder-small.png?v=200126" width="141">
-          </picture>
+          <img align="center" src="https://raw.githubusercontent.com/juliangarnier/anime/master/assets/sponsors/placeholder-small.png?v=200126" width="141">
         </a>
       </td>
       <td>
         <a target="_blank" href="https://github.com/sponsors/juliangarnier">
-          <picture>
-            <img align="center" src="https://raw.githubusercontent.com/juliangarnier/anime/master/assets/sponsors/placeholder-small.png?v=200126" width="141">
-          </picture>
+          <img align="center" src="https://raw.githubusercontent.com/juliangarnier/anime/master/assets/sponsors/placeholder-small.png?v=200126" width="141">
         </a>
       </td>
       <td>
         <a target="_blank" href="https://github.com/sponsors/juliangarnier">
-          <picture>
-            <img align="center" src="https://raw.githubusercontent.com/juliangarnier/anime/master/assets/sponsors/placeholder-small.png?v=200126" width="141">
-          </picture>
+          <img align="center" src="https://raw.githubusercontent.com/juliangarnier/anime/master/assets/sponsors/placeholder-small.png?v=200126" width="141">
         </a>
       </td>
     </tr>
   </tbody>
 </table>
 
-获取特色内容请成为 <a target="_blank" href="https://github.com/sponsors/juliangarnier">GitHub 赞助者</a>。
+在此获得展示机会，请成为 <a target="_blank" href="https://github.com/sponsors/juliangarnier">GitHub 赞助者</a>。
 
 ## 用法
 
-Anime.js V4 通过导入 ES 模块来使用：
+Anime.js 通过导入 ES 模块来使用：
 
 <table>
 <tr>
@@ -139,18 +117,19 @@ animate('.square', {
 
   </td>
   <td>
-    <img align="center" alt="Anime.js code example" src="https://raw.githubusercontent.com/juliangarnier/anime/master/assets/images/usage-example-result.gif">
+    <img align="center" alt="Anime.js 代码示例" src="https://raw.githubusercontent.com/juliangarnier/anime/master/assets/images/usage-example-result.gif">
   </td>
 </tr>
 </table>
 
-## V4 文档
+## 文档
 
 完整文档请访问：<a target="_blank" href="https://animejs.com/documentation">这里</a>。
 
-## V3 迁移指南
+## 迁移指南
 
-V3 到 V4 的迁移指南请访问：<a target="_blank" href="https://github.com/juliangarnier/anime/wiki/Migrating-from-v3-to-v4">这里</a>。
+从 V4 迁移时，破坏性变更请查看 V5 <a target="_blank" href="https://github.com/juliangarnier/anime/releases">发布说明</a>。
+从 V3 迁移时，请先按照 <a target="_blank" href="https://github.com/juliangarnier/anime/wiki/Migrating-from-v3-to-v4">V3 到 V4 迁移指南</a>操作。
 
 ## NPM 开发脚本
 
@@ -159,12 +138,17 @@ V3 到 V4 的迁移指南请访问：<a target="_blank" href="https://github.com
 
 | 脚本 | 动作 |
 | --- | --- |
-| `dev` | 监听 `src/**/*.js` 的变更，将 ESM 版本打包到 `lib/` 并在 `types/` 中生成类型声明 |
-| `dev:test` | 同时运行 `dev` 和 `test:browser` |
-| `build` | 将 ESM / UMD / CJS / IIFE 版本打包到 `lib/` 并在 `types/` 中生成类型声明 |
+| `dev` | 监听 `src/**/*.js` 的变更，将 ESM 与 CJS 模块打包到 `dist/modules/` 并在相邻目录生成类型声明 |
+| `build` | 将 ESM 与 CJS 模块打包到 `dist/modules/`，将 ESM 与 UMD 包打包到 `dist/bundles/`，并在 `dist/modules/` 生成类型声明 |
+| `test` | 先构建，再运行类型检查、Node 与浏览器测试套件 |
 | `test:browser` | 启动本地服务器并运行所有浏览器相关测试 |
+| `test:headless` | 在无头 Chrome 中运行浏览器测试套件并报告通过 / 失败 |
 | `test:node` | 启动 Node 相关测试 |
-| `open:examples` | 启动本地服务器以便在本地浏览示例 |
+| `typecheck` | 检查源码、测试与示例的类型 |
+| `open:examples` | 启动本地服务器浏览所有示例；示例基于 `dist/modules/` 运行，请同时运行 `dev` |
+| `open:examples:editor` | 启动本地服务器，在 Anime.js 编辑器中浏览示例 |
+| `open:playground` | 启动本地服务器浏览测试 playground 页面，请同时运行 `dev` |
+| `open:playground:editor` | 在 Anime.js 编辑器中启动测试 playground 页面 |
 
 © [Julian Garnier](http://juliangarnier.com) | <a target="_blank" href="https://github.com/juliangarnier/anime/blob/master/LICENSE.md">MIT 许可协议</a>
 

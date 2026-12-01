@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Anime.js — 轻量级 JavaScript 动画库</title>
-<meta name="description" content="Anime.js 是一个快速、多用途、轻量级的 JavaScript 动画库，拥有简单而强大的 API。" />
+<title>Anime.js — 轻量级 Web 动画引擎</title>
+<meta name="description" content="Anime.js 是一个快速、多用途、轻量级的 Web 动画引擎，拥有可视化编辑器，支持 CSS、SVG、HTML、WebGL、WebGPU 与 Canvas2D。" />
 <script src="https://cdn.tailwindcss.com"></script>
-<script src="https://cdn.jsdelivr.net/npm/animejs@4.0.2/lib/anime.iife.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs@5.0.0/dist/bundles/anime.umd.min.js"></script>
 <script>
   tailwind.config = {
     darkMode: 'class',
@@ -75,7 +75,7 @@
     <a href="#" class="flex items-center gap-2 font-bold">
       <span class="inline-block w-7 h-7 rounded-md bg-gradient-to-br from-accent to-glow"></span>
       <span class="text-lg">Anime<span class="text-accent">.js</span></span>
-      <span class="ml-2 px-2 py-0.5 text-xs rounded-full bg-white/10 text-slate-300">V4</span>
+      <span class="ml-2 px-2 py-0.5 text-xs rounded-full bg-white/10 text-slate-300">V5</span>
     </a>
     <div class="hidden md:flex items-center gap-8 text-sm text-slate-300">
       <a href="#features" class="hover:text-white">特性</a>
@@ -100,18 +100,18 @@
     <div class="text-center max-w-4xl mx-auto">
       <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs bg-white/5 border border-white/10 text-slate-300">
         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-        最新版本 V4 · 全新 ES Module API
+        最新版本 V5 · 动画引擎与可视化编辑器
       </span>
       <h1 class="mt-6 text-5xl md:text-7xl font-extrabold leading-[1.05] tracking-tight">
         <span class="grad-text">轻量级 JavaScript</span><br/>
         动画库，简单而强大
       </h1>
       <p class="mt-6 text-lg md:text-xl text-slate-300 leading-relaxed">
-        <strong class="text-white">Anime.js</strong> 是一个快速、多用途、轻量级的 JavaScript 动画库，
-        可作用于 <span class="text-accent">CSS 属性</span>、
-        <span class="text-amber-400">SVG</span>、
-        <span class="text-cyan-400">DOM 属性</span> 与
-        <span class="text-violet-400">JavaScript 对象</span>。
+        <strong class="text-white">Anime.js</strong> 是一个快速、多用途、轻量级的 Web 动画引擎，
+        配备可视化编辑器，可作用于 <span class="text-accent">CSS</span>、
+        <span class="text-amber-400">SVG / HTML</span>、
+        <span class="text-cyan-400">WebGL / WebGPU</span> 与
+        <span class="text-violet-400">Canvas2D</span> 对象。
       </p>
       <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
         <a href="#usage" class="px-5 py-3 rounded-lg bg-white text-ink font-semibold hover:bg-slate-200 transition">立即开始 →</a>
@@ -149,29 +149,29 @@
 <section id="features" class="max-w-7xl mx-auto px-6 py-24">
   <div class="text-center mb-16">
     <h2 class="text-4xl md:text-5xl font-bold">为什么选择 <span class="grad-text">Anime.js</span></h2>
-    <p class="mt-4 text-slate-400">极致轻量、API 优雅、能力全面 — 一个动画库满足所有需求。</p>
+    <p class="mt-4 text-slate-400">极致轻量、API 优雅、可视化编辑 — 一个动画引擎满足所有需求。</p>
   </div>
 
   <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
     <div class="card-glow rounded-xl p-6 hover:-translate-y-1 transition">
       <div class="w-10 h-10 rounded-lg bg-accent/20 text-accent flex items-center justify-center mb-4">⚡</div>
       <h3 class="font-semibold text-lg">极速性能</h3>
-      <p class="mt-2 text-sm text-slate-400">底层针对动画帧高度优化，复杂时间线也能流畅运行。</p>
+      <p class="mt-2 text-sm text-slate-400">底层针对动画帧高度优化，复杂时间线与多引擎动画也能流畅运行。</p>
     </div>
     <div class="card-glow rounded-xl p-6 hover:-translate-y-1 transition">
       <div class="w-10 h-10 rounded-lg bg-violet-500/20 text-violet-300 flex items-center justify-center mb-4">🪶</div>
       <h3 class="font-semibold text-lg">轻量体积</h3>
-      <p class="mt-2 text-sm text-slate-400">体积小巧，无运行时依赖，按需 ESM 引入，加载即用。</p>
+      <p class="mt-2 text-sm text-slate-400">体积小巧，无运行时依赖，按需导入 ESM 模块，加载即用。</p>
     </div>
     <div class="card-glow rounded-xl p-6 hover:-translate-y-1 transition">
       <div class="w-10 h-10 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center mb-4">🎨</div>
-      <h3 class="font-semibold text-lg">多用途</h3>
-      <p class="mt-2 text-sm text-slate-400">同时支持 CSS、SVG、DOM 属性与任意 JavaScript 对象。</p>
+      <h3 class="font-semibold text-lg">多引擎</h3>
+      <p class="mt-2 text-sm text-slate-400">同时支持 CSS、SVG、HTML、WebGL、WebGPU 与 Canvas2D。</p>
     </div>
     <div class="card-glow rounded-xl p-6 hover:-translate-y-1 transition">
       <div class="w-10 h-10 rounded-lg bg-cyan-500/20 text-cyan-300 flex items-center justify-center mb-4">✨</div>
-      <h3 class="font-semibold text-lg">API 简洁</h3>
-      <p class="mt-2 text-sm text-slate-400">声明式语法，stagger / 缓动 / 时间线一行搞定。</p>
+      <h3 class="font-semibold text-lg">可视化编辑器</h3>
+      <p class="mt-2 text-sm text-slate-400">直观编排动画与时间线，声明式 API 同样简洁强大。</p>
     </div>
   </div>
 </section>
@@ -182,7 +182,7 @@
     <div>
       <h2 class="text-4xl md:text-5xl font-bold leading-tight">用法</h2>
       <p class="mt-4 text-slate-300 text-lg leading-relaxed">
-        Anime.js V4 通过导入 <span class="text-accent font-mono">ES 模块</span> 来使用。
+        Anime.js V5 通过导入 <span class="text-accent font-mono">ES 模块</span> 来使用。
         下面的示例展示了如何用 <span class="font-mono text-amber-300">stagger</span> 实现错落有致的位移与旋转动画。
       </p>
       <ul class="mt-6 space-y-3 text-slate-300">
@@ -235,27 +235,47 @@
       <tbody class="divide-y divide-white/5 text-sm">
         <tr class="hover:bg-white/5 transition">
           <td class="px-6 py-4 font-mono text-accent">dev</td>
-          <td class="px-6 py-4 text-slate-300">监听 <code class="font-mono text-slate-400">src/**/*.js</code> 的变更，将 ESM 版本打包到 <code class="font-mono text-slate-400">lib/</code> 并生成类型声明</td>
-        </tr>
-        <tr class="hover:bg-white/5 transition">
-          <td class="px-6 py-4 font-mono text-accent">dev:test</td>
-          <td class="px-6 py-4 text-slate-300">同时运行 <code class="font-mono text-slate-400">dev</code> 和 <code class="font-mono text-slate-400">test:browser</code></td>
+          <td class="px-6 py-4 text-slate-300">监听 <code class="font-mono text-slate-400">src/**/*.js</code> 的变更，将 ESM / CJS 模块打包到 <code class="font-mono text-slate-400">dist/modules/</code> 并生成类型声明</td>
         </tr>
         <tr class="hover:bg-white/5 transition">
           <td class="px-6 py-4 font-mono text-accent">build</td>
-          <td class="px-6 py-4 text-slate-300">将 ESM / UMD / CJS / IIFE 版本打包到 <code class="font-mono text-slate-400">lib/</code> 并生成类型声明</td>
+          <td class="px-6 py-4 text-slate-300">将 ESM / CJS 模块打包到 <code class="font-mono text-slate-400">dist/modules/</code>，将 ESM / UMD 包打包到 <code class="font-mono text-slate-400">dist/bundles/</code> 并生成类型声明</td>
+        </tr>
+        <tr class="hover:bg-white/5 transition">
+          <td class="px-6 py-4 font-mono text-accent">test</td>
+          <td class="px-6 py-4 text-slate-300">先构建，再运行类型检查、Node 与浏览器测试套件</td>
         </tr>
         <tr class="hover:bg-white/5 transition">
           <td class="px-6 py-4 font-mono text-accent">test:browser</td>
           <td class="px-6 py-4 text-slate-300">启动本地服务器并运行所有浏览器相关测试</td>
         </tr>
         <tr class="hover:bg-white/5 transition">
+          <td class="px-6 py-4 font-mono text-accent">test:headless</td>
+          <td class="px-6 py-4 text-slate-300">在无头 Chrome 中运行浏览器测试套件并报告通过 / 失败</td>
+        </tr>
+        <tr class="hover:bg-white/5 transition">
           <td class="px-6 py-4 font-mono text-accent">test:node</td>
           <td class="px-6 py-4 text-slate-300">启动 Node 相关测试</td>
         </tr>
         <tr class="hover:bg-white/5 transition">
+          <td class="px-6 py-4 font-mono text-accent">typecheck</td>
+          <td class="px-6 py-4 text-slate-300">检查源码、测试与示例的类型</td>
+        </tr>
+        <tr class="hover:bg-white/5 transition">
           <td class="px-6 py-4 font-mono text-accent">open:examples</td>
-          <td class="px-6 py-4 text-slate-300">启动本地服务器以便在本地浏览示例</td>
+          <td class="px-6 py-4 text-slate-300">启动本地服务器浏览所有示例；示例基于 <code class="font-mono text-slate-400">dist/modules/</code>，请同时运行 <code class="font-mono text-slate-400">dev</code></td>
+        </tr>
+        <tr class="hover:bg-white/5 transition">
+          <td class="px-6 py-4 font-mono text-accent">open:examples:editor</td>
+          <td class="px-6 py-4 text-slate-300">启动本地服务器，在 Anime.js 编辑器中浏览示例</td>
+        </tr>
+        <tr class="hover:bg-white/5 transition">
+          <td class="px-6 py-4 font-mono text-accent">open:playground</td>
+          <td class="px-6 py-4 text-slate-300">启动本地服务器浏览测试 playground 页面，请同时运行 <code class="font-mono text-slate-400">dev</code></td>
+        </tr>
+        <tr class="hover:bg-white/5 transition">
+          <td class="px-6 py-4 font-mono text-accent">open:playground:editor</td>
+          <td class="px-6 py-4 text-slate-300">在 Anime.js 编辑器中启动测试 playground 页面</td>
         </tr>
       </tbody>
     </table>
@@ -267,14 +287,14 @@
   <a target="_blank" href="https://animejs.com/documentation"
      class="card-glow rounded-2xl p-8 group hover:border-accent/40 transition">
     <div class="text-xs text-slate-400 font-mono mb-2">DOCUMENTATION</div>
-    <h3 class="text-2xl font-bold">V4 完整文档 <span class="text-accent group-hover:translate-x-1 inline-block transition">→</span></h3>
+    <h3 class="text-2xl font-bold">V5 完整文档 <span class="text-accent group-hover:translate-x-1 inline-block transition">→</span></h3>
     <p class="mt-3 text-slate-400">完整的 API 参考、示例与最佳实践，访问 animejs.com/documentation。</p>
   </a>
-  <a target="_blank" href="https://github.com/juliangarnier/anime/wiki/Migrating-from-v3-to-v4"
+  <a target="_blank" href="https://github.com/juliangarnier/anime/releases"
      class="card-glow rounded-2xl p-8 group hover:border-violet-400/40 transition">
     <div class="text-xs text-slate-400 font-mono mb-2">MIGRATION</div>
-    <h3 class="text-2xl font-bold">V3 → V4 迁移指南 <span class="text-violet-400 group-hover:translate-x-1 inline-block transition">→</span></h3>
-    <p class="mt-3 text-slate-400">从 V3 升级到 V4 的完整迁移步骤与变更对照说明。</p>
+    <h3 class="text-2xl font-bold">V4 → V5 变更说明 <span class="text-violet-400 group-hover:translate-x-1 inline-block transition">→</span></h3>
+    <p class="mt-3 text-slate-400">从 V4 升级到 V5 的破坏性变更请查看发布说明；从 V3 升级请先完成 V3 → V4 迁移。</p>
   </a>
 </section>
 
@@ -292,11 +312,11 @@
 
   <h3 class="text-sm uppercase tracking-widest text-slate-400 mb-4">铂金赞助商</h3>
   <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
-    <a target="_blank" href="https://ice.io/?ref=animejs" class="card-glow rounded-xl p-8 flex items-center justify-center hover:border-white/20 transition">
-      <img src="https://raw.githubusercontent.com/juliangarnier/anime/master/assets/sponsors/ice-open-network-logomark.png?v=200126" class="max-h-14" alt="ICE Open Network">
+    <a target="_blank" href="https://github.com/sponsors/juliangarnier" class="card-glow rounded-xl p-8 flex items-center justify-center text-slate-400 hover:text-white hover:border-accent/40 transition">
+      + 成为铂金赞助商
     </a>
-    <a target="_blank" href="https://hyperswitch.io/" class="card-glow rounded-xl p-8 flex items-center justify-center hover:border-white/20 transition">
-      <img src="https://raw.githubusercontent.com/juliangarnier/anime/master/assets/sponsors/juspay-logomark.png?v=200126" class="max-h-14" alt="Juspay / Hyperswitch">
+    <a target="_blank" href="https://github.com/sponsors/juliangarnier" class="card-glow rounded-xl p-8 flex items-center justify-center text-slate-400 hover:text-white hover:border-accent/40 transition">
+      + 成为铂金赞助商
     </a>
     <a target="_blank" href="https://github.com/sponsors/juliangarnier" class="card-glow rounded-xl p-8 flex items-center justify-center text-slate-400 hover:text-white hover:border-accent/40 transition">
       + 成为铂金赞助商
@@ -305,12 +325,10 @@
 
   <h3 class="text-sm uppercase tracking-widest text-slate-400 mb-4">银色赞助商</h3>
   <div class="grid grid-cols-2 md:grid-cols-6 gap-4">
-    <a target="_blank" href="https://www.testmuai.com/" class="card-glow rounded-xl p-6 flex items-center justify-center hover:border-white/20 transition">
+    <a target="_blank" href="https://www.testmuai.com/?utm_medium=sponsor&utm_source=animejs" class="card-glow rounded-xl p-6 flex items-center justify-center hover:border-white/20 transition">
       <img src="https://raw.githubusercontent.com/juliangarnier/anime/master/assets/sponsors/testmu-ai-logomark.png?v=200126" class="max-h-10" alt="TestMu AI">
     </a>
-    <a target="_blank" href="https://inspatialapp.com/?ref=animejs" class="card-glow rounded-xl p-6 flex items-center justify-center hover:border-white/20 transition">
-      <img src="https://raw.githubusercontent.com/juliangarnier/anime/master/assets/sponsors/inspatial-logomark.png?v=200126" class="max-h-10" alt="InSpatial">
-    </a>
+    <a target="_blank" href="https://github.com/sponsors/juliangarnier" class="card-glow rounded-xl p-6 flex items-center justify-center text-slate-500 text-xs hover:text-white hover:border-accent/40 transition">+ 成为赞助者</a>
     <a target="_blank" href="https://github.com/sponsors/juliangarnier" class="card-glow rounded-xl p-6 flex items-center justify-center text-slate-500 text-xs hover:text-white hover:border-accent/40 transition">+ 成为赞助者</a>
     <a target="_blank" href="https://github.com/sponsors/juliangarnier" class="card-glow rounded-xl p-6 flex items-center justify-center text-slate-500 text-xs hover:text-white hover:border-accent/40 transition">+ 成为赞助者</a>
     <a target="_blank" href="https://github.com/sponsors/juliangarnier" class="card-glow rounded-xl p-6 flex items-center justify-center text-slate-500 text-xs hover:text-white hover:border-accent/40 transition">+ 成为赞助者</a>
